@@ -6,7 +6,7 @@ services:
     container_name: postgres      # 容器名称
     restart: always               # 容器异常退出自动重启
     ports:
-      - "5432:5432"               # 映射本地端口
+      - "5433:5433"               # 映射本地端口
     environment:
       POSTGRES_USER: postgres     # 数据库用户名
       POSTGRES_PASSWORD: postgres # 数据库密码
@@ -21,7 +21,7 @@ services:
     container_name: redis
     restart: always            # 异常自动重启
     ports:
-      - "6379:6379"            # 映射本地端口
+      - "6380:6380"            # 映射本地端口
     volumes:
       - ./data/redis:/data           # 数据持久化
     command: [ "redis-server", "--appendonly", "yes" ]  # 开启持久化
