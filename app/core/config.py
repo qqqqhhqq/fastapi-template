@@ -26,11 +26,24 @@ class AppConfig(BaseModel):
     version: str = Field(description="应用版本")
 
 
+class LoggingSettings(BaseModel):
+    """日志配置"""
+    level: str = Field(description="日志级别")
+    rotation: str = Field(description="日志滚动时间")
+    retention: str = Field(description="日志保留时间")
+    compression: str = Field(description="日志压缩格式")
+    format: str = Field(description="日志格式")
+    backtrace: bool = Field(description="是否记录回溯信息")
+    diagnose: bool = Field(description="是否开启诊断模式")
+    console_enable: bool = Field(description="是否开启控制台日志")
+    console_level: str = Field(description="控制台日志级别")
+
 class AppSettings(BaseSettings):
 
     app: AppConfig = Field(description="应用配置")
     database: DatabaseSettings = Field(description="数据库配置")
     redis: RedisSettings = Field(description="Redis配置")
+    logging: LoggingSettings = Field(description="日志配置")
 
     model_config = SettingsConfigDict(
         yaml_file="../../config/config.yaml",

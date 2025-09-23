@@ -1,5 +1,3 @@
-
-
 app:
   name: "FastAPI-template"
   version: "0.1.0"
@@ -20,15 +18,14 @@ redis:
   db: 0
 
 logging:
-  default:
-    level: "INFO"
-    rotation: "1 day"
-    retention: "7 days"
-    compression: "zip"
-    format: "[{time:YYYY-MM-DD HH:mm:ss}] | {level} | {extra[module]} | {name}:{function}:{line} - {message}"
-    backtrace: true
-    diagnose: true
-    console_enable: true
-    console_level: "DEBUG"
+  level: "INFO"
+  rotation: "1 day"
+  retention: "7 days"
+  compression: "zip"
+  format: "[{time:YYYY-MM-DD HH:mm:ss}] | {level} | {extra[module]} | {name}:{function}:{line} - {message}"
+  backtrace: true
+  diagnose: true
+  console_enable: true
+  console_level: "DEBUG"
 
 

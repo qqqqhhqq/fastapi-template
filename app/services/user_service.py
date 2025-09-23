@@ -3,16 +3,17 @@ from typing import Sequence
 
 from app.models.user import User
 from app.repositories.user_repository import UserRepository
+from app.schemas.user_schema import UserRequest
 
 
 class UserService:
     def __init__(self, repo: UserRepository):
         self.repo = repo
 
-    def create_user(self, user_request : User) -> User:
+    def create_user(self, user_request : UserRequest) -> User:
 
         user = User(
-            name=user_request.name,
+            username=user_request.username,
             email=user_request.email,
             password=user_request.password,
             phone=user_request.phone,

@@ -11,12 +11,25 @@ class Container(containers.DeclarativeContainer):
     '''
      DI容器 ，管理所有的依赖
     '''
+    # wire注入
+    wiring_config = containers.WiringConfiguration(
+        packages=["services" , "app.api.v1" ],  # 自动注入 services 里的依赖
+    )
 
     # 注册config
     config = providers.Singleton(AppSettings)
 
     # 注册日志
-    logger = providers.Singleton()
+    # 日志初始化（保证应用启动时就执行）
+    log_manager = providers.Resource(
+        lambda settings: LogManager.init_logger(settings),
+        settings=config,
+    )
+
+    # logger 工厂方法
+    logger_factory = providers.Factory(
+        lambda module_name: LogManager.get_logger(module_name)
+    )
 
     # 注册数据库
     db = providers.Singleton(Database, config=config)

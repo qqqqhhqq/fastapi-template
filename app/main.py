@@ -6,7 +6,7 @@ from fastapi import FastAPI
 
 from app.api import health
 from app.api.v1.api import v1_router
-from app.api.v1.endpoints import user_router
+from app.api.v1.endpoints import user
 from app.core.config import AppSettings
 from app.core.container import Container
 from app.middlewares.logger_middleware import RequestLoggerMiddleware
@@ -14,7 +14,6 @@ from app.models import models
 
 def setup_routes(app: FastAPI, container: Container):
     """注册路由"""
-    container.wire(modules=[user_router])
     app.include_router(health.router)
     app.include_router(v1_router)
 
@@ -24,12 +23,15 @@ def register_middleware(app: FastAPI):
 def create_app(config_json : dict ) -> FastAPI:
     settings = AppSettings(**config_json)
     container = Container()
+    container.init_resources()
+    logger = container.logger_factory("app")
+    logger.info(f"app config: {config_json}")
     container.config.override(settings)
-
     db = container.db()
     db.create_tables(models)
     app = FastAPI()
     app.container = container
+
 
     #注册路由
     setup_routes(app, container)
