@@ -15,13 +15,11 @@ myproject/
 │   │   └── v1/
 │   │       ├── api.py             # 把子路由汇总到一个 router
 │   │       └── endpoints/
-│   │           ├── items.py       # 若干 endpoint（路由 handler）
+│   │           ├── items.py       # 若干 endpoints（路由 handler）
 │   │           └── users.py
 │   ├── models/                     # **DB ORM 模型**（SQLAlchemy / Tortoise）
 │   │   └── user.py
 │   ├── schemas/                    # Pydantic 模型（请求/响应 DTO）
-│   │   └── user.py
-│   ├── crud/                       # 数据访问抽象（增删改查）
 │   │   └── user.py
 │   ├── services/                   # 业务逻辑（AI 推理、外部 API 封装）
 │   │   └── ai_service.py
